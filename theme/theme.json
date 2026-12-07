@@ -1,0 +1,14 @@
+{
+  "_aide": "Les couleurs et le logo du widget, l'affichage des réponses du connecteur dans Claude. Changez les valeurs à droite des deux-points, gardez les guillemets. Couleurs au format #RRGGBB. Pour le logo : déposez votre fichier dans ce dossier theme et écrivez son nom ci-dessous (png, jpg, svg ou webp, 500 Ko au plus). Modèle livré aux couleurs de l'ABCAL pour la masterclass Claude du 7 décembre 2026.",
+  "nom_affiche": "",
+  "surtitre": "ABCAL · Masterclass Claude",
+  "couleur_principale": "#223F93",
+  "couleur_secondaire": "#F19108",
+  "couleur_titres": "#003366",
+  "couleur_texte": "#333333",
+  "police": "'Open Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  "logo": "logo.png",
+  "texte_logo": "ABCAL",
+  "pied": "Modèle conçu par Diederick Legrain · AI Shift",
+  "lien_pied": "https://ai-shift.be"
+}

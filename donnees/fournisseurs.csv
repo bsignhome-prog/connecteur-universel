@@ -1,0 +1,26 @@
+code;fournisseur;categorie;pays;ville;delai_jours;note_qualite;achats_2025_eur;taux_service_pct;conditions_paiement;incoterm;certification;statut;derniere_evaluation;remarque
+F001;Métallerie Brovant;Pièces métalliques;Belgique;Liège;12;4,6;482 350,00;97,8;60 jours fin de mois;DAP;ISO 9001;Référencé;15/03/2026;
+F002;Usinage Vercorel;Pièces métalliques;France;Lille;18;4,1;215 780,40;94,2;60 jours fin de mois;DAP;ISO 9001;Référencé;02/02/2026;
+F003;Plastiques Hendraux;Plasturgie;Belgique;Mouscron;15;3,8;168 420,75;91,5;45 jours;FCA;ISO 9001;Référencé;20/01/2026;"Retards répétés au T4 2025; plan d'action en cours"
+F004;Kunststoff Weidenau;Plasturgie;Allemagne;Aix-la-Chapelle;21;4,4;97 310,00;96,1;30 jours;FCA;ISO 9001, ISO 14001;Référencé;11/04/2026;
+F005;Emballages Florimont;Emballage;Belgique;Charleroi;7;4,7;134 980,20;98,9;30 jours fin de mois;DAP;FSC;Référencé;05/05/2026;
+F006;Cartonnerie Delvaux-Marin;Emballage;Belgique;Namur;5;4,2;58 640,00;97,0;30 jours;EXW;FSC;Référencé;18/02/2026;
+F007;Électro Sandrel;Composants électroniques;Pays-Bas;Eindhoven;28;4,5;356 200,90;95,4;60 jours;DAP;ISO 9001, IATF 16949;Référencé;09/03/2026;
+F008;Shenvar Components;Composants électroniques;Chine;Shenzhen;65;3,6;289 450,00;88,3;Paiement à 30 jours après connaissement;FOB;ISO 9001;En évaluation;30/04/2026;Délais longs, prix très compétitifs
+F009;Câblerie Ostrevan;Câblage;France;Valenciennes;14;4,0;76 330,60;93,8;45 jours fin de mois;DAP;ISO 9001;Référencé;14/01/2026;
+F010;Visserie Moulard;Visserie et fixations;Belgique;Liège;4;4,8;45 210,30;99,2;30 jours;DAP;ISO 9001;Référencé;22/03/2026;
+F011;Fixations Ardalio;Visserie et fixations;Italie;Brescia;20;3,9;31 870,00;92,6;60 jours fin de mois;FCA;ISO 9001;Référencé;03/03/2026;
+F012;Peintures Quenval;Traitement de surface;Belgique;Wavre;10;4,3;112 640,45;96,7;45 jours;DAP;ISO 9001, ISO 14001;Référencé;27/02/2026;
+F013;Thermolaquage Bellerive;Traitement de surface;France;Maubeuge;9;3,4;64 120,00;89,9;30 jours;DAP;;Bloqué;10/12/2025;"Non-conformités répétées; fournisseur bloqué jusqu'à audit"
+F014;Transports Dumarais;Transport;Belgique;Gembloux;2;4,5;198 760,00;97,5;30 jours fin de mois;;ISO 9001;Référencé;19/04/2026;
+F015;LogiRhin Spedition;Transport;Allemagne;Cologne;3;4,1;87 430,25;95,0;30 jours;;ISO 9001;Référencé;08/02/2026;
+F016;Bureautique Lemarcq;Fournitures de bureau;Belgique;Bruxelles;3;4,0;18 940,80;98,1;30 jours;DAP;;Référencé;12/01/2026;
+F017;Informatique Valdor;Informatique;Belgique;Louvain-la-Neuve;6;4,4;143 500,00;96,8;30 jours;DAP;ISO 27001;Référencé;25/03/2026;
+F018;Nettoyage Clairval;Services généraux;Belgique;Namur;1;3,7;52 300,00;94,0;30 jours;;;Référencé;17/01/2026;
+F019;Hydraulique Sterkman;Composants hydrauliques;Pays-Bas;Rotterdam;25;4,6;221 980,50;96,3;60 jours;DAP;ISO 9001;Référencé;06/04/2026;
+F020;Roulements Kastelnor;Composants mécaniques;Pologne;Wrocław;30;4,2;94 670,00;93,1;45 jours;FCA;ISO 9001;Référencé;21/02/2026;
+F021;Fonderie Grandmetz;Pièces métalliques;France;Metz;35;3,9;174 200,00;90,7;60 jours fin de mois;DAP;ISO 9001;En évaluation;28/04/2026;Second fournisseur possible pour les pièces moulées
+F022;Joints Ébrelle;Étanchéité;Belgique;Tournai;8;4,7;39 450,90;98,4;30 jours;DAP;ISO 9001;Référencé;13/03/2026;
+F023;Outillage Ferrandi;Outillage;Italie;Turin;24;4,3;67 890,00;95,6;60 jours;FCA;ISO 9001;Référencé;01/04/2026;
+F024;Énergies Valcourt;Énergie;Belgique;Mons;;4,1;310 000,00;;Mensuel, domiciliation;;;Référencé;31/01/2026;Contrat-cadre électricité 2025-2027
+F025;Sécurité Promel;EPI et sécurité;Belgique;Liège;5;4,5;28 760,40;97,9;30 jours;DAP;EN ISO 20345;Référencé;16/04/2026;

@@ -1,0 +1,29 @@
+# Réglages de Netlify : rien à remplir dans l'interface, tout est ici.
+# À chaque modification poussée sur GitHub, Netlify relance la commande de build :
+# elle relit le dossier donnees/ et connecteur.md, puis embarque tout dans le connecteur,
+# et fabrique le widget (l'affichage des réponses dans Claude) aux couleurs du dossier theme/.
+[build]
+  command = "node scripts/generer-contenu.mjs && node scripts/generer-widget.mjs"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Vos données ne doivent pas apparaître dans Google : la page et le connecteur ne sont pas indexés.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+
+# Pour essayer sur un ordinateur (facultatif) : npm run dev
+[dev]
+  port = 4720
+  staticServerPort = 4721
+  framework = "#static"
+  publish = "public"
+  functions = "netlify/functions"
+  autoLaunch = false

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Mon connecteur pour Claude</title>
+<meta name="description" content="Un connecteur pour Claude qui répond à partir de vos propres fichiers.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/ds/tokens.css">
+<link rel="stylesheet" href="/ds/bundle.css">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body class="page-web">
+
+<header class="haut">
+  <div class="page">
+    <a class="signature" href="https://ai-shift.be">Conçu par <img src="/ai-shift.png" alt="AI Shift"> Diederick Legrain · AI Shift</a>
+    <p><span class="pastille">Connecteur pour Claude · vos fichiers, vos réponses</span></p>
+    <h1 id="nom">Votre connecteur</h1>
+    <p class="intro" id="description">Claude répond à partir des fichiers que vous avez déposés dans ce connecteur, en citant le fichier et la ligne d'où vient chaque information.</p>
+
+    <div class="adresse">
+      <p class="lab">L'adresse à coller dans Claude</p>
+      <div class="adresse-ligne">
+        <code id="adresse">…/mcp</code>
+        <button class="copier" id="copier" type="button">Copier</button>
+      </div>
+      <p class="etat" id="etat">Vérification du connecteur…</p>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section id="modifier">
+    <h2 class="section">Modifier ce connecteur</h2>
+    <p class="chapeau">Tout ce que Claude sait vient des fichiers du dossier <code>donnees</code> de votre dépôt GitHub. Pour changer ce qu'il sait, changez ces fichiers : le reste se fait tout seul.</p>
+
+    <ol class="schema" aria-label="Le trajet de vos fichiers jusqu'à Claude">
+      <li><span class="num">1</span><strong>Vos fichiers sur GitHub</strong><span>dans le dossier <code>donnees</code></span></li>
+      <li><span class="num">2</span><strong>Netlify met en ligne</strong><span>automatiquement, en 1 minute environ</span></li>
+      <li><span class="num">3</span><strong>Claude interroge</strong><span>et cite le fichier d'où vient la réponse</span></li>
+    </ol>
+
+    <div class="ouvrir-bloc">
+      <a class="ouvrir" id="depot" href="https://github.com/dlegrain/connecteur-universel/tree/main/donnees" target="_blank" rel="noopener">Ouvrir mon dossier donnees sur GitHub</a>
+      <p class="etat" id="depot-note">(dépôt modèle)</p>
+    </div>
+
+    <h3 class="sous">Le plus simple : demandez à Claude Code</h3>
+    <ol class="etapes">
+      <li>Allez sur <strong>claude.ai/code</strong> (inclus dans Claude Pro). La première fois, connectez GitHub et autorisez l'app Claude <strong>sur votre seule copie</strong>.</li>
+      <li>Choisissez votre dépôt et l'environnement <strong>Default</strong>.</li>
+      <li>Demandez en français, par exemple : <strong>« Ajoute le fichier joint dans le dossier donnees. »</strong> Pour joindre un fichier : <strong>+</strong> puis <strong>Ajouter des fichiers</strong>.</li>
+      <li>Demandez <strong>« Créer une PR »</strong>.</li>
+      <li>Sur GitHub, cliquez sur <strong>Merge pull request</strong>, puis confirmez.</li>
+      <li><strong>Attendez 30 secondes</strong> environ : Netlify remet le connecteur à jour.</li>
+    </ol>
+
+    <h3 class="sous">Plan B : ajouter ou remplacer vos documents à la main</h3>
+    <ol class="etapes">
+      <li><strong>Ouvrez le dossier <code>donnees</code></strong> de votre dépôt GitHub (le bouton ci-dessus).</li>
+      <li>Cliquez sur <strong>Add file</strong>, puis <strong>Upload files</strong>.</li>
+      <li><strong>Glissez vos fichiers</strong> dans la zone : <code>.md</code>, <code>.csv</code>, <code>.xlsx</code>, <code>.txt</code> ou <code>.json</code>.</li>
+      <li>Cliquez sur le bouton vert <strong>Commit changes</strong> en bas de la page.</li>
+      <li><strong>Attendez une minute</strong> : Netlify remet le connecteur à jour tout seul.</li>
+      <li>Dans Claude, demandez : <strong>« Que contient le connecteur ? »</strong></li>
+    </ol>
+    <p class="pied">Pour supprimer un fichier d'exemple : cliquez dessus dans GitHub, menu <strong>…</strong> en haut à droite, <strong>Delete file</strong>, puis <strong>Commit changes</strong>. Pour changer le <strong>nom</strong> du connecteur et ses <strong>règles de réponse</strong>, ouvrez le fichier <code>connecteur.md</code> à la racine du dépôt (crayon, modification, <strong>Commit changes</strong>). Pour les <strong>couleurs</strong> et le <strong>logo</strong> du widget qui affiche les réponses dans Claude : dossier <code>theme</code> (<code>theme.json</code> et <code>logo.png</code>), ou demandez-le à Claude Code : <strong>« Mets le widget aux couleurs de mon entreprise et remplace le logo par le fichier joint. »</strong></p>
+  </section>
+
+  <section>
+    <h2 class="section">Brancher le connecteur dans Claude</h2>
+    <ol class="etapes">
+      <li><strong>Copiez l'adresse</strong> ci-dessus.</li>
+      <li>Dans Claude, ouvrez <strong>Paramètres</strong> (ou <strong>Personnaliser</strong>), puis <strong>Connecteurs</strong>.</li>
+      <li>Cliquez sur <strong>Ajouter un connecteur personnalisé</strong>. Donnez-lui un nom, collez l'adresse, validez (aucune connexion à fournir).</li>
+      <li>Dans une conversation, bouton <strong>+</strong> en bas à gauche, <strong>Plug-ins</strong>, <strong>Connecteurs</strong> : vérifiez que le vôtre est activé. Posez votre question. Si vous avez plusieurs connecteurs, <strong>nommez le vôtre</strong> dans la question.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 class="section">Ce que contient le connecteur</h2>
+    <ul class="fichiers" id="fichiers"><li class="vide">Chargement…</li></ul>
+    <p class="pied">Pour changer ces informations, voir « Modifier ce connecteur » en haut de la page.</p>
+  </section>
+
+  <section>
+    <h2 class="section">Trois questions pour l'essayer</h2>
+    <div class="prompt"><div class="prompt-tete"><span class="lab">Ce qu'il contient</span><button class="copier" type="button">Copier</button></div><p class="txt">Que contient mon connecteur ? Fais-moi un résumé de chaque fichier.</p></div>
+    <div class="prompt"><div class="prompt-tete"><span class="lab">Un calcul sur un tableau</span><button class="copier" type="button">Copier</button></div><p class="txt">Quel est le total des achats 2025 par catégorie de fournisseurs ? Classe-les du plus grand au plus petit.</p></div>
+    <div class="prompt"><div class="prompt-tete"><span class="lab">Une règle dans un document</span><button class="copier" type="button">Copier</button></div><p class="txt">À partir de quel montant faut-il trois devis, et qui valide ? Cite ta source.</p></div>
+    <p class="pied">Ces questions portent sur les données d'exemple (une société fictive). Avec vos propres fichiers, adaptez-les à votre métier.</p>
+  </section>
+
+  <section>
+    <h2 class="section">À savoir</h2>
+    <div class="avis">
+      <p><strong>Ce connecteur est public pour qui connaît son adresse.</strong> Il n'est pas indexé par les moteurs de recherche, mais rien ne l'empêche d'être utilisé par quelqu'un qui aurait l'adresse. N'y mettez pas d'informations confidentielles (données personnelles, prix négociés, contrats) tant qu'il n'est pas protégé.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="marque">
+  <div class="page">
+    <div class="bloc">
+      <span class="carte"><img src="/logo-ai-shift.png" alt="AI Shift — Diederick Legrain"></span>
+      <div>
+        <p class="lab">Conçu par</p>
+        <h2>Diederick Legrain</h2>
+        <p class="base">AI Shift — conseil &amp; formation en intelligence artificielle pour les organisations. De la sensibilisation des équipes aux connecteurs sur mesure.</p>
+        <div class="liens">
+          <a class="cta" href="https://ai-shift.be">Visiter ai-shift.be</a>
+          <a href="https://ai-shift.be/formations">Formations</a>
+          <a href="https://ai-shift.be/conseil">Conseil</a>
+          <a href="https://ai-shift.be/contact">Contact</a>
+        </div>
+      </div>
+    </div>
+    <p class="copy">© 2026 AI Shift · Diederick Legrain</p>
+  </div>
+</footer>
+
+<script src="/page.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* Styles du widget. Les couleurs viennent de theme/theme.json (variables posées au-dessus par generer-widget.mjs) :
+   --principal, --sur-principal (texte posé dessus), --principal-texte, --secondaire, --secondaire-texte, --titres,
+   --texte, --police. Les teintes claires en sont dérivées ici : rien d'autre à changer pour une nouvelle charte. */
+:root {
+  --doux: color-mix(in srgb, var(--principal) 6%, #ffffff);
+  --doux-2: color-mix(in srgb, var(--principal) 11%, #ffffff);
+  --ligne: color-mix(in srgb, var(--principal) 16%, #e4e4e4);
+  --muet: color-mix(in srgb, var(--texte) 72%, #ffffff);
+  --surligne: color-mix(in srgb, var(--secondaire) 30%, #ffffff);
+  --avis-fond: #fff4da; --avis-texte: #6e4a00;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: #ffffff; color: var(--texte); font-family: var(--police); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+body { padding: 16px 18px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--principal-texte); font-weight: 600; text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: .92em; }
+.page { max-width: 860px; margin: 0 auto; }
+.attente { color: var(--muet); text-align: center; padding: 20px 0; }
+
+/* En-tête : logo, surtitre, nom du connecteur, ce que montre la réponse ; filet de la couleur secondaire vers la principale. */
+.marque { display: flex; align-items: center; gap: 16px; padding-bottom: 12px; position: relative; }
+.marque::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--secondaire), var(--principal)); }
+.marque .logo { height: 64px; width: auto; max-width: 170px; object-fit: contain; flex: none; }
+.marque .logo-texte { flex: none; display: grid; place-items: center; min-width: 64px; height: 64px; padding: 0 12px; border-radius: 10px; background: var(--principal); color: var(--sur-principal); font-weight: 800; letter-spacing: .04em; }
+.surtitre { margin: 0; color: var(--secondaire-texte); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+h1 { margin: 1px 0 1px; color: var(--titres); font-size: 21px; line-height: 1.2; font-weight: 700; }
+.sous-titre { margin: 0; color: var(--muet); font-size: 13.5px; }
+
+main { padding-top: 14px; }
+.intro { margin: 0 0 12px; color: var(--texte); }
+.bandeau { margin: 0 0 12px; padding: 9px 14px; border-radius: 10px; background: var(--doux); border: 1px solid var(--ligne); color: var(--titres); font-weight: 600; }
+.avis { margin: 0 0 12px; padding: 9px 14px; border-radius: 10px; background: var(--avis-fond); color: var(--avis-texte); font-size: 13px; }
+.note { margin: 10px 0 0; color: var(--muet); font-size: 12.5px; }
+.vide { color: var(--muet); padding: 6px 0 4px; }
+.pastille { display: inline-block; padding: 1px 9px; border-radius: 999px; background: var(--doux-2); color: var(--principal-texte); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.pastille.tableau { background: color-mix(in srgb, var(--secondaire) 18%, #ffffff); color: var(--secondaire-texte); }
+
+/* sommaire : une carte par fichier */
+.fichiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; }
+.fichier { border: 1px solid var(--ligne); border-top: 3px solid var(--principal); border-radius: 10px; padding: 11px 14px 12px; background: #fff; display: flex; flex-direction: column; gap: 4px; }
+.fichier.tableau { border-top-color: var(--secondaire); }
+.fichier .haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.fichier .detail { color: var(--muet); font-size: 12px; white-space: nowrap; }
+.fichier h3 { margin: 2px 0 0; color: var(--titres); font-size: 15px; line-height: 1.3; }
+.fichier .chemin { color: var(--muet); font-size: 12px; overflow-wrap: anywhere; }
+.fichier .desc { margin: 2px 0 0; font-size: 13px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fichier .avis { margin: 6px 0 0; padding: 6px 10px; font-size: 12px; }
+
+/* chercher : les extraits */
+.passages { display: grid; gap: 8px; }
+.passage { border: 1px solid var(--ligne); border-left: 4px solid var(--principal); border-radius: 8px; padding: 9px 14px 10px; }
+.passage .source { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 4px; }
+.passage .fichier-nom { font-weight: 700; color: var(--titres); font-size: 13px; }
+.passage .repere { color: var(--muet); font-size: 12px; }
+.passage p { margin: 0; }
+mark { background: var(--surligne); color: inherit; border-radius: 3px; padding: 0 2px; }
+.cellules { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 13px; }
+.cellules span b { color: var(--muet); font-weight: 600; margin-right: 4px; }
+
+/* filtrer_tableau : chiffres clés et tableaux */
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 0 0 12px; }
+.chiffre { border: 1px solid var(--ligne); border-radius: 10px; padding: 10px 14px; background: var(--doux); }
+.chiffre .libelle { color: var(--muet); font-size: 12.5px; }
+.chiffre .valeur { color: var(--principal-texte); font-size: 24px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+/* Pas de hauteur maximale : un cadre qui défile en hauteur cacherait des lignes dans Claude ; le widget annonce sa hauteur réelle. */
+.defile { overflow-x: auto; overflow-y: hidden; border: 1px solid var(--ligne); border-radius: 10px; }
+table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: var(--principal); color: var(--sur-principal); text-align: left; font-weight: 600; font-size: 12.5px; padding: 7px 10px; white-space: nowrap; }
+td { padding: 6px 10px; border-top: 1px solid var(--ligne); vertical-align: top; max-width: 300px; }
+tbody tr:nth-child(even) td { background: var(--doux); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.repere { color: var(--muet); font-size: 12px; width: 1%; white-space: nowrap; }
+.ensemble { margin: 10px 0 0; font-weight: 700; color: var(--titres); }
+h2.partie { margin: 16px 0 8px; font-size: 13px; color: var(--muet); text-transform: uppercase; letter-spacing: .06em; }
+
+/* lire : un document mis en forme */
+.doc { position: relative; }
+.doc.replie { max-height: 430px; overflow: hidden; }
+.doc.replie::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(rgba(255,255,255,0), #fff); }
+.doc h2, .doc h3, .doc h4, .doc h5 { color: var(--titres); line-height: 1.25; margin: 18px 0 6px; }
+.doc > :first-child { margin-top: 0; }
+.doc h2 { font-size: 18px; } .doc h3 { font-size: 16px; } .doc h4, .doc h5 { font-size: 14.5px; }
+.doc p, .doc ul, .doc ol { margin: 0 0 9px; }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc li { margin: 2px 0; }
+.doc li::marker { color: var(--secondaire-texte); }
+.doc blockquote { margin: 0 0 10px; padding: 6px 14px; border-left: 3px solid var(--secondaire); background: var(--doux); border-radius: 0 8px 8px 0; }
+.doc hr { border: 0; border-top: 1px solid var(--ligne); margin: 14px 0; }
+.doc code { background: var(--doux-2); padding: 1px 5px; border-radius: 4px; }
+.doc .defile { margin: 0 0 10px; max-height: none; }
+.doc table { width: 100%; }
+.doc td { max-width: none; }
+.doc th { position: static; background: var(--doux-2); color: var(--titres); }
+.deplier { margin-top: 8px; background: var(--principal); color: var(--sur-principal); border: 0; border-radius: 8px; padding: 8px 16px; font-weight: 600; font-size: 13px; }
+
+/* Pied : la source et la signature */
+.pied { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--ligne); display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; color: var(--muet); font-size: 11.5px; }
+.pied p { margin: 0; }
+.pied a { color: var(--muet); font-weight: 600; }
+
+@media (max-width: 560px) {
+  body { padding: 12px; }
+  h1 { font-size: 18px; }
+  .marque { gap: 12px; }
+  .marque .logo { height: 48px; }
+  .marque .logo-texte { height: 48px; min-width: 48px; }
+  .chiffre .valeur { font-size: 21px; }
+  td, th { padding: 6px 8px; }
+}
