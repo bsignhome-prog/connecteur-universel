@@ -11,9 +11,14 @@ import { registerFiltrerTableau } from './tools/filtrer-tableau.js'
 import { registerLire } from './tools/lire.js'
 import { registerSommaire } from './tools/sommaire.js'
 import { registerWidget } from './tools/widget.js'
+import { configSupabase } from './lib/supabase.js'
+import { OUTILS_SUPABASE, registerSupabase } from './tools/supabase.js'
 
 export const SERVER_VERSION = '1.0.0'
-export const TOOLS = ['sommaire', 'chercher', 'lire', 'filtrer_tableau']
+/** La liaison Supabase (variables d'environnement de Netlify), ou null. */
+const SUPABASE = configSupabase()
+
+export const TOOLS = ['sommaire', 'chercher', 'lire', 'filtrer_tableau', ...(SUPABASE ? OUTILS_SUPABASE : [])]
 
 /** Nom technique du serveur : « Achats Exemplia » → « achats-exemplia ». */
 export const SERVER_NAME = norm(CONNECTEUR.nom).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'connecteur'
@@ -34,7 +39,12 @@ Comment utiliser les outils :
 - Une question sur le contenu → chercher (quelques mots-clés), puis lire pour le passage complet ou une section.
 - Un compte, un total, une moyenne, un minimum, un maximum, un classement ou une liste filtrée sur un tableau → filtrer_tableau. Ne calcule jamais toi-même à partir de quelques lignes vues.
 - Si sommaire signale qu'un tableau risque d'être mal compris (sous-totaux, en-têtes en double…), tiens-en compte et dis-le à l'utilisateur.
-- Chaque résultat donne le fichier et un repère (section, ou numéro de ligne comme dans Excel) : cite-les.`
+- Chaque résultat donne le fichier et un repère (section, ou numéro de ligne comme dans Excel) : cite-les.${SUPABASE ? `
+
+Base de données Supabase (lue en direct, toujours à jour) :
+- Une question sur les données de la base, ou « que contient la base ? » → supabase_sommaire (tables, colonnes, nombre de lignes).
+- Un compte, un total, une moyenne, un classement ou une liste filtrée sur une table → supabase_tableau. Ne calcule jamais toi-même.
+- Cite la table et le numéro d'élément. Si une table n'est pas lisible, dis-le : ne devine pas son contenu.` : ''}`
 }
 
 export function buildServer(): McpServer {
@@ -43,6 +53,7 @@ export function buildServer(): McpServer {
   registerChercher(server)
   registerLire(server)
   registerFiltrerTableau(server)
+  if (SUPABASE) registerSupabase(server, SUPABASE)
   registerWidget(server)
   return server
 }

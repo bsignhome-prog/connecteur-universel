@@ -239,10 +239,41 @@ Puis déposez le fichier obtenu dans `donnees` (étape 2).
 - **Les chiffres semblent faux** : regardez sur la page d'accueil si le tableau porte un avertissement (sous-totaux,
   en-têtes en double…), et nettoyez le fichier (voir la section précédente).
 
+## Relier une base Supabase (données en direct)
+
+Le connecteur peut aussi interroger **directement une base Supabase** : Claude lit les tables au moment de la
+question, sans redéploiement. Deux outils s'ajoutent alors : `supabase_sommaire` (les tables, leurs colonnes et
+leur nombre de lignes) et `supabase_tableau` (filtres, tri, comptes, sommes, moyennes, groupes, comme pour un CSV).
+Les fichiers du dossier `donnees` restent disponibles en parallèle.
+
+Rien à modifier dans le code : tout se règle dans **Netlify**, menu **Project configuration › Environment
+variables › Add a variable** :
+
+| Variable | Valeur |
+| --- | --- |
+| `SUPABASE_URL` | l'adresse du projet, par exemple `https://abcdefgh.supabase.co` (Supabase › Project Settings › Data API) |
+| `SUPABASE_KEY` | la clé **publishable** (`sb_publishable_…`, Supabase › Project Settings › API Keys) |
+| `SUPABASE_TABLES` | facultatif : les tables à exposer, séparées par des virgules, par exemple `questions,quiz_results` |
+
+Puis **Deploys › Trigger deploy › Deploy project**. La page d'accueil affiche une ligne « Supabase » quand la
+liaison est active.
+
+**Sécurité, à lire avant de relier une base :**
+
+- Le connecteur est public pour qui connaît son adresse : tout ce que la clé peut lire, n'importe qui peut le
+  demander au connecteur.
+- N'utilisez **jamais la clé secrète** (`service_role` ou `sb_secret_…`) : elle ouvre toute la base. Le connecteur
+  la détecte et refuse de fonctionner.
+- Avec la clé publishable, ce sont les **règles RLS** de Supabase qui décident de ce qui est lisible. Une table
+  sans règle de lecture pour le rôle `anon` apparaît vide : c'est voulu.
+- Le connecteur ne fait que lire : il ne peut rien ajouter, modifier ni supprimer.
+- Chaque table est lue jusqu'à 5 000 lignes ; au-delà, Claude est prévenu que les calculs ne portent que sur
+  les premières.
+
 ## Aller plus loin
 
-Quand les fichiers ne suffisent plus (des données qui changent tous les jours, plusieurs utilisateurs qui écrivent,
-un accès à protéger), l'étape suivante est une vraie base de données, par exemple Supabase.
+Pour des données sensibles (noms, e-mails, montants), l'étape suivante est de protéger l'accès au connecteur
+lui-même, avec une connexion par compte.
 
 ## Pour les curieux : comment c'est fait
 

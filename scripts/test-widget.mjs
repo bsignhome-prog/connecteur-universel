@@ -23,7 +23,7 @@ export async function testerWidget(client, check) {
 
   const { tools } = await client.listTools()
   const lies = tools.filter((t) => t._meta?.ui?.resourceUri === uri)
-  check('widget : les 4 outils le désignent', lies.length === 4, lies.map((t) => t.name).join(', '))
+  check('widget : tous les outils le désignent', lies.length === tools.length && lies.length >= 4, lies.map((t) => t.name).join(', '))
 
   const CAS = [
     ['sommaire', {}, (v) => v.vue === 'sommaire' && v.fichiers.length === 6],

@@ -56,6 +56,15 @@ fetch('/mcp', { headers: { accept: 'application/json' } })
       li.append(element('span', 'format', 'Non lu'), element('strong', '', i.chemin), element('span', 'detail', ` — ${i.raison}`))
       liste.append(li)
     }
+    // La base Supabase, si elle est reliée (variables SUPABASE_URL et SUPABASE_KEY dans Netlify).
+    const sb = fiche.supabase
+    if (sb?.relie) {
+      const li = element('li')
+      const tables = sb.tables?.length ? ` · tables : ${sb.tables.join(', ')}` : ' · toutes les tables lisibles'
+      li.append(element('span', 'format', 'Supabase'), element('strong', '', sb.projet), element('span', 'detail', ` — lue en direct${tables}`))
+      if (sb.alerte) li.append(element('p', 'alerte', sb.alerte))
+      liste.prepend(li)
+    }
     if (!liste.children.length) liste.append(element('li', 'vide', 'Aucun fichier dans le dossier donnees pour l’instant.'))
   })
   .catch(() => {

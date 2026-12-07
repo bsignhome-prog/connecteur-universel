@@ -7,6 +7,7 @@ import type { Config } from '@netlify/functions'
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
 import { buildServer, SERVER_NAME, SERVER_VERSION, TOOLS } from '../../src/server.js'
 import { CONNECTEUR, FICHIERS, IGNORES, MIS_A_JOUR } from '../../src/lib/contenu.js'
+import { etatSupabase } from '../../src/tools/supabase.js'
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -39,6 +40,7 @@ function fiche() {
       avertissement: f.sorte === 'tableau' ? (f.avertissement ?? null) : null,
     })),
     ignores: IGNORES,
+    supabase: etatSupabase(),
   }
 }
 
