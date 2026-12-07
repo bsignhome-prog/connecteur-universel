@@ -50,7 +50,8 @@ check('instructions : liste des fichiers', /fournisseurs\.csv/.test(instr) && /s
 
 const { tools } = await client.listTools()
 const names = tools.map((t) => t.name).sort()
-check('4 outils listés', names.join(',') === 'chercher,filtrer_tableau,lire,sommaire', names.join(', '))
+const base = names.filter((n) => !n.startsWith('supabase_'))
+check('4 outils de fichiers listés (+ 2 si Supabase est relié)', base.join(',') === 'chercher,filtrer_tableau,lire,sommaire' && [0, 2].includes(names.length - base.length), names.join(', '))
 for (const t of tools) check(`description ${t.name}`, (t.description ?? '').length > 150 && t.annotations?.readOnlyHint === true)
 check('filtrer_tableau décrit les tableaux et colonnes', /achats_2025_eur/.test(tools.find((t) => t.name === 'filtrer_tableau').description))
 await testerWidget(client, check)

@@ -25,6 +25,8 @@ export function colonne(t: Tableau, nom: string): number {
   return noms.findIndex((c) => c.includes(n) || (c.length > 2 && n.includes(c)))
 }
 
+const ISO = /^\s*\d{4}-\d{2}-\d{2}/
+
 /** Comparaison de deux cellules : nombre, puis date, puis texte. */
 export function comparer(a: string, b: string): number {
   const na = nombre(a)
@@ -32,7 +34,8 @@ export function comparer(a: string, b: string): number {
   if (na !== null && nb !== null) return na - nb
   const da = date(a)
   const db = date(b)
-  if (da !== null && db !== null) return da - db
+  // Même jour : l'heure départage (« 2026-12-07 09:15 » avant « 2026-12-07 14:40 »).
+  if (da !== null && db !== null) return da - db || (ISO.test(a) && ISO.test(b) ? a.trim().localeCompare(b.trim()) : 0)
   return norm(a).localeCompare(norm(b), 'fr')
 }
 
